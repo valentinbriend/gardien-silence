@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Le Gardien du silence</title>
+<style>
+:root{--c:#22c55e;--c2:#16a34a;--sky:#8fd3ff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{min-height:100vh;font-family:"Segoe UI",Arial,sans-serif;overflow-x:hidden;position:relative;background:repeating-linear-gradient(90deg,#fdf0c8 0 46px,#fbe8b4 46px 92px)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;background:#ef4444;opacity:0;transition:opacity .5s;z-index:5}
+body[data-etat="rouge"]::after{opacity:.1;animation:alerte .6s ease-in-out infinite alternate}
+@keyframes alerte{to{opacity:.2}}
+.plinthe{position:fixed;left:0;right:0;bottom:0;height:90px;background:linear-gradient(#b9814a,#8d5d31);z-index:0}
+.guir{display:flex;justify-content:space-around;height:46px;padding-top:6px;position:relative;z-index:1;border-top:4px solid #8d5d31}
+.guir i{width:34px;height:40px;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top center;animation:sw 3s ease-in-out infinite}
+@keyframes sw{50%{transform:rotate(7deg)}}
+main{position:relative;z-index:2;max-width:880px;margin:0 auto;padding:10px 14px 110px}
+.haut{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin-bottom:-6px}
+.fen{width:min(150px,28vw);aspect-ratio:1;border:8px solid #fff;outline:4px solid #b9814a;border-radius:12px;background:var(--sky);transition:background .6s;position:relative;overflow:hidden;box-shadow:inset 0 0 20px #0003}
+.fen::before,.fen::after{content:"";position:absolute;background:#fff;z-index:3}
+.fen::before{left:50%;top:0;bottom:0;width:6px;margin-left:-3px}.fen::after{top:50%;left:0;right:0;height:6px;margin-top:-3px}
+.fen div{position:absolute;inset:0;opacity:0;transition:opacity .6s}
+.fen svg{width:100%;height:100%}
+body[data-etat="vert"] #m1,body[data-etat="jaune"] #m2,body[data-etat="rouge"] #m3{opacity:1}
+body[data-etat="jaune"]{--sky:#cfd9e6}body[data-etat="rouge"]{--sky:#4b5563}
+.rayons{transform-origin:50px 50px;animation:sol 14s linear infinite}@keyframes sol{to{transform:rotate(360deg)}}
+.eclair{animation:ecl 1s steps(1) infinite}@keyframes ecl{0%,60%{opacity:1}70%,90%{opacity:0}}
+.etagere{width:min(210px,40vw);border-bottom:8px solid #b9814a}.etagere svg{width:100%;display:block}
+.horloge{width:min(80px,16vw);aspect-ratio:1;border-radius:50%;background:#fff;border:6px solid #e25555;position:relative;box-shadow:0 3px 8px #0003}
+.horloge i{position:absolute;left:50%;bottom:50%;width:3px;background:#243044;transform-origin:bottom;border-radius:2px}
+#hm{height:30%;animation:tour 3600s linear infinite}#hs{height:38%;width:2px;background:#e25555;animation:tour 60s linear infinite}
+@keyframes tour{to{transform:rotate(360deg)}}
+.cadre{background:linear-gradient(135deg,#d39a5c,#9a6633 50%,#d39a5c);padding:14px;border-radius:20px;box-shadow:0 10px 0 #7a4f26,0 20px 30px #0004}
+.tableau{background:radial-gradient(circle at 30% 20%,#3f7566,#2a5446);border-radius:10px;padding:16px 20px 22px;box-shadow:inset 0 0 40px #0006;position:relative;overflow:hidden}
+.scene{display:flex;align-items:center;justify-content:center;gap:clamp(6px,3vw,30px)}
+.stage{width:min(300px,64vw);position:relative}
+svg{display:block;overflow:visible}.stage svg{width:100%}
+#perso{transform-origin:100px 200px;animation:resp 3s ease-in-out infinite}
+@keyframes resp{50%{transform:scale(1.04)}}
+body[data-etat="jaune"] #perso{animation:bal 1s ease-in-out infinite}@keyframes bal{50%{transform:rotate(2deg)}}
+body[data-etat="rouge"] #perso{animation:tr .16s linear infinite}@keyframes tr{0%,100%{transform:translate(-2px,0) rotate(-1deg)}50%{transform:translate(2px,-1px) rotate(1deg)}}
+.oeil{animation:cl 4.5s infinite;transform-box:fill-box;transform-origin:center}@keyframes cl{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.08)}}
+.c{fill:var(--c);transition:fill .5s}.cst{stroke:var(--c);transition:stroke .5s}.out{stroke:#fff;stroke-width:3;paint-order:stroke}
+.ex{opacity:0;transition:opacity .3s}
+body[data-etat="vert"] .ev,body[data-etat="jaune"] .ej,body[data-etat="rouge"] .er{opacity:1}
+.ej{animation:goutte 1.4s ease-in infinite}@keyframes goutte{from{transform:translateY(-6px)}to{transform:translateY(14px)}}
+.er{animation:vap .7s ease-out infinite}@keyframes vap{from{transform:translateY(8px)}to{transform:translateY(-10px)}}
+.jauge{display:flex;align-items:center;gap:10px;margin-top:16px}
+.jauge svg{width:clamp(32px,7vw,44px);flex:none}
+.piste{flex:1;height:38px;border-radius:22px;padding:5px;background:#0004;box-shadow:inset 0 2px 6px #0006;position:relative}
+.tick{position:absolute;top:-5px;bottom:-5px;width:6px;margin-left:-3px;border-radius:3px;border:2px solid #fff;z-index:2;transition:left .15s}
+.degr{position:absolute;inset:5px;border-radius:18px;background:linear-gradient(90deg,#22c55e 0,#22c55e 30%,#facc15 45%,#facc15 60%,#ef4444 80%);opacity:.55}
+.masque{position:absolute;inset:5px;border-radius:18px;overflow:hidden}
+#rempl{height:100%;width:0;border-radius:18px;background:linear-gradient(90deg,#22c55e,var(--c));box-shadow:0 0 14px var(--c);transition:background .4s}
+.bureau{margin-top:30px;display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap}
+button{border:0;border-radius:20px;width:76px;height:76px;cursor:pointer;background:#3977ce;box-shadow:0 6px 0 #2a5a9e;transition:transform .1s,box-shadow .1s;display:flex;align-items:center;justify-content:center;padding:0}
+button svg{width:40px;height:40px}
+button:active{transform:translateY(5px);box-shadow:0 1px 0 #2a5a9e}
+button.on{background:#e25555;box-shadow:0 6px 0 #b13b3b}button.sec{background:#f59e0b;box-shadow:0 6px 0 #b97708}
+.deco{width:110px}
+#reg{display:none;max-width:420px;margin:16px auto 0;background:#fffbe8;border:3px dashed #e0b861;border-radius:18px;padding:12px 18px}
+#reg.open{display:block}
+#reg label{display:flex;align-items:center;gap:12px;margin:12px 0}
+#reg label i{width:22px;height:22px;border-radius:50%;flex:none}
+#reg input{flex:1;accent-color:#3977ce}
+#retour{display:none;position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:9;width:56px;height:56px;opacity:.55}
+#retour svg{width:30px;height:30px}
+body.classe{overflow:hidden}
+body.classe .guir,body.classe .haut,body.classe .bureau,body.classe #reg,body.classe .plinthe{display:none}
+body.classe main{max-width:none;height:100vh;height:100dvh;padding:2vh 3vw;display:flex}
+body.classe .cadre{flex:1;display:flex}body.classe .tableau{flex:1;display:flex;flex-direction:column;justify-content:center}
+body.classe .stage{width:min(48vh,40vw)}
+body.classe #retour{display:flex}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body data-etat="vert">
+<svg width="0" height="0" style="position:absolute"><defs>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="#fff"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="#fff"/></symbol>
+  <symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-reg" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><circle cx="8" cy="6" r="2.6" fill="#fff"/><circle cx="16" cy="12" r="2.6" fill="#fff"/><circle cx="10" cy="18" r="2.6" fill="#fff"/></symbol>
+  <symbol id="face-ok" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#22c55e" stroke="#fff" stroke-width="2"/><circle cx="14" cy="16" r="2.5" fill="#243044"/><circle cx="26" cy="16" r="2.5" fill="#243044"/><path d="M12 24q8 8 16 0" stroke="#243044" stroke-width="3" fill="none" stroke-linecap="round"/></symbol>
+  <symbol id="face-no" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#ef4444" stroke="#fff" stroke-width="2"/><path d="M9 11l9 4M31 11l-9 4" stroke="#243044" stroke-width="3" stroke-linecap="round"/><circle cx="14" cy="18" r="2.5" fill="#243044"/><circle cx="26" cy="18" r="2.5" fill="#243044"/><path d="M12 31q8-9 16 0" stroke="#243044" stroke-width="3" fill="none" stroke-linecap="round"/></symbol>
+  <symbol id="etoile" viewBox="-12 -12 24 24"><path d="M0-11Q1-1 11 0Q1 1 0 11Q-1 1-11 0Q-1-1 0-11Z"/></symbol>
+</defs></svg>
+<div class="guir" id="guir"></div>
+<main>
+<div class="haut">
+  <div class="fen">
+    <div id="m1"><svg viewBox="0 0 100 100"><g class="rayons"><circle cx="50" cy="50" r="33" fill="none" stroke="#fbbf24" stroke-width="8" stroke-dasharray="8 8.76"/></g><circle cx="50" cy="50" r="21" fill="#fbbf24"/></svg></div>
+    <div id="m2"><svg viewBox="0 0 100 100"><circle cx="66" cy="34" r="18" fill="#fbbf24"/><path d="M22 76Q6 76 8 60Q10 46 28 48Q32 30 52 32Q70 32 72 50Q92 50 92 64Q92 76 78 76Z" fill="#fff"/></svg></div>
+    <div id="m3"><svg viewBox="0 0 100 100"><path d="M22 58Q6 58 8 42Q10 28 28 30Q32 12 52 14Q70 14 72 32Q92 32 92 46Q92 58 78 58Z" fill="#6b7280"/><g class="eclair"><polygon points="54,56 38,78 49,78 42,98 68,70 55,70 63,56" fill="#facc15"/></g><path d="M22 66l-4 10M78 66l-4 10M30 80l-4 10" stroke="#9ec9ff" stroke-width="3" stroke-linecap="round"/></svg></div>
+  </div>
+  <div class="horloge"><i id="hm"></i><i id="hs"></i></div>
+  <div class="etagere"><svg viewBox="0 0 170 64">
+    <rect x="6" y="18" width="14" height="46" fill="#ef4444"/><rect x="21" y="26" width="12" height="38" fill="#3977ce"/><rect x="34" y="14" width="16" height="50" fill="#22c55e"/><rect x="52" y="22" width="12" height="42" fill="#f59e0b"/>
+    <rect x="66" y="26" width="12" height="38" fill="#a855f7" transform="rotate(14 72 64)"/>
+    <path d="M96 64L100 46H120L124 64Z" fill="#c2410c"/><ellipse cx="104" cy="36" rx="5" ry="12" fill="#22c55e" transform="rotate(-25 104 44)"/><ellipse cx="116" cy="36" rx="5" ry="12" fill="#16a34a" transform="rotate(25 116 44)"/><ellipse cx="110" cy="30" rx="5" ry="13" fill="#22c55e"/>
+    <circle cx="146" cy="34" r="16" fill="#3b82f6"/><path d="M136 28q6-6 12 0t-2 10q-8 2-10-10z" fill="#22c55e"/><path d="M152 40q4-2 6 2" stroke="#22c55e" stroke-width="5" fill="none"/><path d="M146 50v14M138 64h16" stroke="#7a4f26" stroke-width="4" stroke-linecap="round"/></svg></div>
+</div>
+<div class="cadre"><div class="tableau">
+  <div class="scene">
+    <div class="stage">
+      <svg viewBox="-20 -10 240 260" aria-label="gardien">
+        <defs><radialGradient id="lum" cx="35%" cy="28%" r="75%"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></radialGradient></defs>
+        <ellipse cx="100" cy="226" rx="62" ry="9" fill="#000" opacity=".25"/>
+        <g id="perso">
+          <path id="bG" class="cst" d="M48 150 Q22 165 18 188" stroke-width="14" stroke-linecap="round" fill="none"/>
+          <path id="bD" class="cst" d="M152 150 Q178 165 182 188" stroke-width="14" stroke-linecap="round" fill="none"/>
+          <path class="c out" d="M60 130 Q34 142 38 196 Q100 222 162 196 Q166 142 140 130Z"/><path fill="url(#lum)" d="M60 130 Q34 142 38 196 Q100 222 162 196 Q166 142 140 130Z"/>
+          <path d="M84 134 L100 152 L116 134 L108 128 L100 134 L92 128Z" fill="#fff" opacity=".9"/>
+          <circle class="c out" cx="100" cy="78" r="58"/><circle fill="url(#lum)" cx="100" cy="78" r="58"/>
+          <g stroke="#243044" stroke-width="5" stroke-linecap="round" fill="none"><path id="sG" d="M62 52 Q75 46 88 52"/><path id="sD" d="M112 52 Q125 46 138 52"/></g>
+          <g class="oeil"><ellipse cx="78" cy="70" rx="11" ry="13" fill="#fff"/><circle cx="78" cy="72" r="6.5" fill="#243044"/><circle cx="80" cy="69" r="2" fill="#fff"/></g>
+          <g class="oeil"><ellipse cx="122" cy="70" rx="11" ry="13" fill="#fff"/><circle cx="122" cy="72" r="6.5" fill="#243044"/><circle cx="124" cy="69" r="2" fill="#fff"/></g>
+          <ellipse cx="60" cy="96" rx="9" ry="5.5" fill="#ff7a90" opacity=".45"/><ellipse cx="140" cy="96" rx="9" ry="5.5" fill="#ff7a90" opacity=".45"/>
+          <path id="bouche" d="M80 98 Q100 120 120 98" stroke="#243044" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <g class="ex ej"><path d="M150 40 Q158 56 150 62 Q142 56 150 40Z" fill="#6ec3ff" stroke="#fff" stroke-width="1.5"/></g>
+          <g class="ex er"><path d="M150 6q8 0 8-8M166-8q0 8 8 8M150 22q8 0 8 8M166 36q0-8 8-8" stroke="#ef4444" stroke-width="4" fill="none" stroke-linecap="round" transform="translate(4 4)"/><g fill="#fff" opacity=".85"><circle cx="30" cy="8" r="7"/><circle cx="42" cy="0" r="9"/><circle cx="20" cy="-4" r="5"/></g></g>
+        </g>
+      </svg>
+    </div>
+  </div>
+  <div class="jauge"><svg viewBox="0 0 40 40"><use href="#face-ok"/></svg>
+    <div class="piste"><div class="degr" id="degr"></div><div class="tick" id="tJ" style="background:#facc15"></div><div class="tick" id="tR" style="background:#ef4444"></div><div class="masque"><div id="rempl"></div></div></div>
+  <svg viewBox="0 0 40 40"><use href="#face-no"/></svg></div>
+</div></div>
+
+<div class="bureau">
+  <button id="bMic" onclick="basculer()" aria-label="micro"><svg viewBox="0 0 24 24"><use href="#i-mic"/></svg></button>
+  <button class="sec" onclick="modeClasse()" aria-label="plein ecran"><svg viewBox="0 0 24 24"><use href="#i-full"/></svg></button>
+  <button class="sec" onclick="document.getElementById('reg').classList.toggle('open')" aria-label="reglages"><svg viewBox="0 0 24 24"><use href="#i-reg"/></svg></button>
+  <svg class="deco" viewBox="0 0 110 50"><g transform="rotate(-12 30 25)"><rect x="4" y="19" width="50" height="12" fill="#facc15"/><rect x="4" y="19" width="50" height="4" fill="#f59e0b"/><polygon points="54,19 70,25 54,31" fill="#fde2b0"/><polygon points="64,23 70,25 64,27" fill="#243044"/><rect x="0" y="19" width="6" height="12" fill="#f472b6"/></g>
+    <circle cx="86" cy="30" r="15" fill="#ef4444"/><circle cx="94" cy="30" r="13" fill="#dc2626"/><path d="M90 16q0-8 8-8" stroke="#7a4f26" stroke-width="3" fill="none"/><ellipse cx="97" cy="10" rx="6" ry="3" fill="#22c55e"/></svg>
+</div>
+<div id="reg">
+  <label><i style="background:#facc15"></i><input id="rJ" type="range" min="10" max="60" value="35"></label>
+  <label><i style="background:#ef4444"></i><input id="rR" type="range" min="40" max="95" value="70"></label>
+  <label><svg width="22" height="22" viewBox="0 0 24 24"><use href="#i-mic" style="filter:invert(1)"/></svg><input id="rS" type="range" min="1" max="10" value="5"></label>
+</div>
+</main>
+<div class="plinthe"></div>
+<button id="retour" class="sec" onclick="quitter()" aria-label="retour"><svg viewBox="0 0 24 24"><use href="#i-reg"/></svg></button>
+
+<script>
+const $=id=>document.getElementById(id);
+const g=$("guir");["#ef4444","#facc15","#22c55e","#3977ce","#f472b6","#fb923c"].forEach((c,i)=>{for(let k=0;k<3;k++){const s=document.createElement("i");s.style.background=c;s.style.animationDelay=(-(i*3+k)*.4)+"s";g.appendChild(s)}});
+{const d=new Date();$("hm").style.transform="rotate("+(d.getMinutes()*6)+"deg)";$("hm").style.animationDelay="-"+(d.getMinutes()*60+d.getSeconds())+"s";$("hs").style.animationDelay="-"+d.getSeconds()+"s"}
+let ctx,an,flux,actif=false,raf,niveau=0,jaune=35,rouge=70,sens=5,etatPrec="";
+const CLE="bruit-de-la-classe-reglages";
+function sauver(){try{localStorage.setItem(CLE,JSON.stringify({j:jaune,r:rouge,s:sens}))}catch(e){}}
+function charger(){
+  try{
+    const o=JSON.parse(localStorage.getItem(CLE)||"null");
+    if(o&&Number.isFinite(o.j)&&Number.isFinite(o.r)&&Number.isFinite(o.s)){
+      jaune=Math.min(60,Math.max(10,o.j));rouge=Math.min(95,Math.max(40,o.r));sens=Math.min(10,Math.max(1,o.s));
+      if(rouge<=jaune+5)rouge=jaune+5;
+    }
+  }catch(e){}
+  $("rJ").value=jaune;$("rR").value=rouge;$("rS").value=sens;
+}
+const E={
+ vert:{c:"#22c55e",c2:"#16a34a",b:"M80 98 Q100 120 120 98",s:["M62 52 Q75 46 88 52","M112 52 Q125 46 138 52"],a:["M48 150 Q22 165 18 188","M152 150 Q178 165 182 188"]},
+ jaune:{c:"#facc15",c2:"#ca8a04",b:"M82 106 Q100 106 118 106",s:["M62 50 Q75 50 88 54","M112 54 Q125 50 138 50"],a:["M48 150 Q24 140 20 118","M152 150 Q176 140 180 118"]},
+ rouge:{c:"#ef4444",c2:"#b91c1c",b:"M78 116 Q100 80 122 116",s:["M62 44 L90 56","M138 44 L110 56"],a:["M48 150 Q20 120 30 88","M152 150 Q180 120 170 88"]}
+};
+function zones(){
+  $("degr").style.background="linear-gradient(90deg,#22c55e 0 "+jaune+"%,#facc15 "+jaune+"% "+rouge+"%,#ef4444 "+rouge+"% 100%)";
+  $("tJ").style.left="calc(5px + (100% - 10px) * "+jaune/100+")";
+  $("tR").style.left="calc(5px + (100% - 10px) * "+rouge/100+")";
+  if(actif){etatPrec="";afficher()}
+}
+$("rJ").oninput=e=>{jaune=+e.target.value;if(jaune>=rouge-5){rouge=jaune+5;$("rR").value=rouge}zones();sauver()};
+$("rR").oninput=e=>{rouge=+e.target.value;if(rouge<=jaune+5){jaune=rouge-5;$("rJ").value=jaune}zones();sauver()};
+$("rS").oninput=e=>{sens=+e.target.value;sauver()};
+charger();
+zones();
+function icone(n){$("bMic").innerHTML='<svg viewBox="0 0 24 24"><use href="#'+n+'"/></svg>'}
+function basculer(){actif?arreter():demarrer()}
+async function demarrer(){
+  try{
+    flux=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
+    ctx=new(window.AudioContext||window.webkitAudioContext)();await ctx.resume();
+    an=ctx.createAnalyser();an.fftSize=2048;ctx.createMediaStreamSource(flux).connect(an);
+    actif=true;niveau=0;etatPrec="";icone("i-stop");$("bMic").classList.add("on");boucle();
+  }catch(e){}
+}
+function boucle(){
+  if(!actif)return;
+  const d=new Float32Array(an.fftSize);an.getFloatTimeDomainData(d);
+  let s=0;for(const v of d)s+=v*v;
+  const db=20*Math.log10(Math.sqrt(s/d.length)+1e-9);
+  const haut=-8-(sens-5)*5,bas=-62;
+  const m=Math.min(100,Math.max(0,(db-bas)/(haut-bas)*100));
+  niveau+=(m-niveau)*(m>niveau?.08:.025);
+  afficher();raf=requestAnimationFrame(boucle);
+}
+function afficher(){
+  const e=niveau<jaune?"vert":niveau<rouge?"jaune":"rouge",X=E[e],r=document.documentElement.style;
+  if(e!==etatPrec){
+    document.body.dataset.etat=e;r.setProperty("--c",X.c);r.setProperty("--c2",X.c2);
+    $("bouche").setAttribute("d",X.b);$("sG").setAttribute("d",X.s[0]);$("sD").setAttribute("d",X.s[1]);
+    $("bG").setAttribute("d",X.a[0]);$("bD").setAttribute("d",X.a[1]);
+    etatPrec=e;
+  }
+  $("rempl").style.width=niveau+"%";
+}
+function arreter(){
+  actif=false;cancelAnimationFrame(raf);
+  if(flux){flux.getTracks().forEach(t=>t.stop());flux=null}
+  if(ctx){ctx.close();ctx=null}
+  icone("i-mic");$("bMic").classList.remove("on");
+}
+function modeClasse(){document.body.classList.add("classe");const el=document.documentElement;if(el.requestFullscreen)el.requestFullscreen().catch(()=>{})}
+function quitter(){document.body.classList.remove("classe");if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}
+document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement)document.body.classList.remove("classe")});
+</script>
+</body>
+</html>
